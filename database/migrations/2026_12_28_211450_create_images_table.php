@@ -14,8 +14,8 @@ return new class extends Migration
         Schema::create('images', function (Blueprint $table) {
             $table->id('img_id');
             $table->foreignId('folder_id')->constrained('folders', 'folder_id')->onDelete('cascade');
-            $table->string('img_name');
-            $table->string('img_path')->nullable();
+            $table->string('img_name', 50);
+            $table->string('img_path', 200)->nullable();
             $table->enum('img_status', ['public', 'private']);
             $table->date('img_create_date');
         });

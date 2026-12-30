@@ -13,9 +13,9 @@ return new class extends Migration
     {
         Schema::create('folders', function (Blueprint $table) {
             $table->id('folder_id');
-            $table->foreignId('parent_id')->constrained('folders', 'folder_id')->onDelete('cascade');
-            $table->string('folder_name');
-            $table->string('folder_path')->nullable();
+            $table->foreignId('parent_id')->nullable()->constrained('folders', 'folder_id')->onDelete('cascade');
+            $table->string('folder_name', 50);
+            $table->string('folder_path', 200)->nullable();
             $table->enum('folder_status', ['public', 'private']);
             $table->date('folder_create_date');
         });
