@@ -5,15 +5,25 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreFolderRequest;
 use App\Http\Requests\UpdateFolderRequest;
 use App\Models\Folder;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class FolderController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        //
+        $id = Auth::user()->id;
+        $fullId = $id < 10 ? "0{$id}" : "{$id}";
+        $folderName = "user_{$fullId}";
+
+        $userParentFolder = Folder::where('folder_name', $folderName)->get()->first();
+
+        $userDirectChildFolders = Folder::where('parent_id', $userParentFolder->folder_id)->get();
+
+        return view('folders.index', ['folders' => $userDirectChildFolders]);
     }
 
     /**
