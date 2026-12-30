@@ -13,7 +13,7 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        $file = fopen(database_path('./seeders/data/users.csv'), 'r');
+        $file = fopen(database_path('./seeders/data/rows/users.csv'), 'r');
         $headers = fgetcsv($file);
 
         while (($row = fgetcsv($file)) !== false) {
