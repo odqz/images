@@ -1,8 +1,0 @@
-folder_id,parent_id,folder_name,folder_path,folder_status,folder_create_date
-1,,user_1,user_1,private,2000-01-01
-2,1,titanfall,user_1/titanfall,public,2026-08-12
-3,2,titans,user_1/titanfall/titans,public,2018-11-09
-4,2,callsigns,user_1/titanfall/callsigns,private,2007-11-28
-5,1,vagabond,user_1/vagabond,public,2099-09-30
-6,5,characters,user_1/vagabond/characters,public,2030-09-08
-7,5,panels,user_1/vagabond/panels,private,1986-04-12
