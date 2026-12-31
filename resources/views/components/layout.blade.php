@@ -3,18 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Images</title>
+    <title></title>
     <link rel="stylesheet" href="{{ asset('styles.css') }}">
 </head>
 <body>
     <nav>
-        <div>
-            <a href="/">Home</a>
-            <a href="">Add picture</a>
-        </div>
+        @if(Auth::check())
+            <div>
+                <a href="{{ route('dashboard') }}">Dashboard</a>
+                <a href="">My Items</a>
+                <a href="">Add picture</a>
+            </div>
+        @endif
+
         <div>
             @if(Auth::check())
-                <a href="{{ route('logout') }}">Logout</a>
+                <form action="{{ route('logout') }}" method="post">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit">Logout</button>
+                </form>
             @else
                 <a href="{{ route('register') }}">Register</a>
                 <a href="{{ route('login') }}">Login</a>
