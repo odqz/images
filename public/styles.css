@@ -29,16 +29,13 @@ main {
 }
 
 /* Site specific styles */
-.folders {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+.items {
+    border: 1px solid black;
+    padding: 8px;
+    border-collapse: collapse;
 }
 
-.folder {
+.item > td {
     border: 1px solid black;
-    padding: 0px 8px;
-    display: flex;
-    align-items: center;
-    gap: 16px;
+    padding: 8px;
 }
