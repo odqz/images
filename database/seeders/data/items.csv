@@ -1,0 +1,13 @@
+item_id,parent_item_id,item_name,item_path,item_status,item_create_date
+1,,user_1,user_1,private,2000-01-01
+2,1,titanfall,titanfall,public,2026-08-12
+3,2,titans,titanfall/titans,public,2018-11-09
+4,3,Ion,titanfall/titans/ion.jpg,public,2028-03-19
+5,3,Ronin,titanfall/titans/ronin.jpg,public,2024-06-23
+6,3,Monarch,titanfall/titans/monarch.jpg,public,2024-05-26
+7,2,callsigns,titanfall/callsigns,private,2007-11-28
+8,7,First Respawnder,titanfall/callsigns/first-respawnder.jpg,public,2013-09-24
+9,7,To the Nines,titanfall/callsigns/to-the-nines.jpg,private,2026-12-31
+11,1,vagabond,vagabond,public,2099-09-30
+12,11,characters,vagabond/characters,public,2030-09-08
+13,11,panels,vagabond/panels,private,1986-04-12
