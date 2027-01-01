@@ -13,13 +13,13 @@ class Item extends Model
     
     public $timestamps = false;
 
-    public function child_items(): HasMany
+    public function childItems(): HasMany
     {
-        return $this->hasMany('items', 'item_id', 'item_id');
+        return $this->hasMany(Item::class, 'parent_item_id', 'item_id');
     }
 
-    public function parent_item(): BelongsTo
+    public function parentItem(): BelongsTo
     {
-        return $this->belongsTo('items', 'item_id', 'items_id');
+        return $this->belongsTo(Item::class, 'parent_item_id', 'item_id');
     }
 }

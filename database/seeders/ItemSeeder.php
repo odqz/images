@@ -18,19 +18,16 @@ class ItemSeeder extends Seeder
         $headers = fgetcsv($file);
 
         while (($row = fgetcsv($file)) !== false) {
-            if ($row[1] == '') {
-                $row[1] = null;
-                $userPath = "user_{$row[3][strlen($row[3]) - 1]}/";
-                $row[3] = '';
-            }
+            $row[1] = $row[1] == '' ? null : $row[1];
 
-            $splitPath = explode('/', $row[3]);
-            $name = $splitPath[count($splitPath) - 1];
+            // Contains the image name, will be something like 'to-the-nines.jpg'
+            $name = array_last(explode('/', $row[3]));
 
-            if (!str_contains($row[3], '.jpg'))
-                Storage::disk('public')->makeDirectory($userPath . $row[3]);
+            // If the path has an image extension, copy it to storage otherwise create a directory using the path 
+            if (str_contains($row[3], '.jpg'))
+                copy(database_path("seeders/data/images/" . $name), storage_path('app/public/' . $row[3]));
             else
-                copy(database_path("seeders/data/images/" . $name), storage_path('app/public/' . $userPath . $row[3]));
+                Storage::disk('public')->makeDirectory($row[3]);
 
             DB::table('items')->insert(array_combine($headers, $row));
         }
