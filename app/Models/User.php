@@ -29,4 +29,9 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function userItem(String $path)
+    {
+        return Item::where('item_path', $path)->get()->first();
+    }
 }
