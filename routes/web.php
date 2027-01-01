@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ItemController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
@@ -21,6 +22,9 @@ Route::middleware('auth')->group(function () {
     Route::redirect('/', '/dashboard');
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
+    Route::get('/{path}', [ItemController::class, 'handlePath'])
+        ->where('path', '.*')
+        ->name('items.path');
 
     // Logout routes
     Route::delete('/logout', [AuthController::class, 'logout'])->name('logout');

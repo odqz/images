@@ -29,13 +29,30 @@ main {
 }
 
 /* Site specific styles */
-.items {
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+table {
     border: 1px solid black;
     padding: 8px;
     border-collapse: collapse;
+    text-align: left;
 }
 
-.item > td {
+table > thead > tr > th {
+    padding-left: 4px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+tbody > tr > td {
     border: 1px solid black;
     padding: 8px;
+}
+
+.item-img > img {
+    width: default;
 }
