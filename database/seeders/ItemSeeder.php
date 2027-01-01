@@ -18,7 +18,8 @@ class ItemSeeder extends Seeder
         $headers = fgetcsv($file);
 
         while (($row = fgetcsv($file)) !== false) {
-            $row[1] = $row[1] == '' ? null : $row[1];
+            if ($row[1] == '')
+                $row[1] = null;
 
             // Contains the image name, will be something like 'to-the-nines.jpg'
             $name = array_last(explode('/', $row[3]));
