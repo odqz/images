@@ -21,7 +21,7 @@
                         <a href="{{route('items.path', ['path' => $item->item_path])}}">{{$item->item_name}}</a>
                     </td>
                     <td>{{$item->item_path}}</td>
-                    <td>{{$item->item_status}}</td>
+                    <td>{{$item->item_status->label()}}</td>
                     <td>{{$item->item_create_date}}</td>
                 </tr>
             @endforeach
