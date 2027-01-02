@@ -4,7 +4,10 @@
         array_splice($splitPath, count($splitPath) - 1, count($splitPath) - 1);
     @endphp
 
-    <a href="{{route('items.path', ['path' => join('/', $splitPath)])}}">< Back</a>
+    <div class="action-container">
+        <a href="{{route('items.path', ['path' => join('/', $splitPath)])}}">< Back</a>
+        <button onclick="openModal('createItemModal')">Add Item</button>
+    </div>
     <table>
         <thead>
             <tr>
@@ -28,3 +31,4 @@
         </tbody>
     </table>
 </x-layout>
+<x-items.create />
