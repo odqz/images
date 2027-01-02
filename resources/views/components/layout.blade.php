@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title></title>
-    <link rel="stylesheet" href="{{ asset('styles.css') }}">
+    <link rel="stylesheet" href="{{asset('css/styles.css')}}">
+    <script src="{{asset('js/modal.js')}}"></script>
 </head>
 <body>
     <nav>
@@ -12,7 +13,6 @@
             <div>
                 <a href="{{route('dashboard')}}">Dashboard</a>
                 <a href="{{route('items.path', ['path' => 'user_' . Auth::user()->id])}}">My Items</a>
-                <a href="">Add picture</a>
             </div>
         @endif
 

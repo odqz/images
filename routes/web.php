@@ -22,9 +22,15 @@ Route::middleware('auth')->group(function () {
     Route::redirect('/', '/dashboard');
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
+    Route::post('/items', [ItemController::class, 'store'])->name('items.store');
+
     Route::get('/{path}', [ItemController::class, 'handlePath'])
         ->where('path', '.*')
         ->name('items.path');
+
+    Route::resource('/items', ItemController::class)
+        ->only(['store', 'edit', 'update', 'destroy'])
+        ->name('items', ItemController::class);
 
     // Logout routes
     Route::delete('/logout', [AuthController::class, 'logout'])->name('logout');
